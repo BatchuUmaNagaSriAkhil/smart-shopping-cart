@@ -4,7 +4,261 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Product Catalog & Cart</title>
-    <link rel="stylesheet" href="style.css">
+    <style>
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
+        }
+        body { 
+            padding: 20px; 
+            background-color: #f4f6f8; 
+            color: #333; 
+        }
+        header { 
+            text-align: center; 
+            margin-bottom: 30px; 
+        }
+        h1 { 
+            margin-bottom: 10px; 
+        }
+
+        .main-container { 
+            display: grid; 
+            grid-template-columns: 2fr 1fr; 
+            gap: 30px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        @media (max-width: 768px) { 
+            .main-container { grid-template-columns: 1fr; } 
+        }
+
+        /* Controls Section */
+        .controls { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 15px; 
+            margin-bottom: 20px; 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+        }
+        .search-box { 
+            flex: 1; 
+            min-width: 200px; 
+            padding: 8px 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+        }
+        .filter-select { 
+            padding: 8px 12px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+            background: white; 
+            cursor: pointer; 
+        }
+
+        /* Product Grid */
+        .products-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+            gap: 20px; 
+        }
+        .product-card { 
+            background: white; 
+            padding: 15px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: space-between; 
+            border: 1px solid #eef0f2; 
+        }
+        .product-cat { 
+            font-size: 0.8rem; 
+            text-transform: uppercase; 
+            color: #888; 
+            margin-bottom: 5px; 
+            font-weight: bold; 
+        }
+        .product-name { 
+            font-size: 1.1rem; 
+            margin-bottom: 10px; 
+            font-weight: 600; 
+        }
+        .product-price { 
+            font-size: 1.2rem; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+        }
+        .btn { 
+            background: #3498db; 
+            color: white; 
+            border: none; 
+            padding: 8px 12px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: background 0.2s; 
+            width: 100%; 
+        }
+        .btn:hover { 
+            background: #2980b9; 
+        }
+
+        /* Cart & Sidebar */
+        .sidebar { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+        }
+        .cart-panel, .invoice-panel { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05); 
+        }
+        .cart-title { 
+            margin-bottom: 15px; 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            display: flex; 
+            justify-content: space-between; 
+        }
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px 0; 
+            border-bottom: 1px solid #eee; 
+            font-size: 0.95rem; 
+        }
+        .cart-item-details { 
+            flex: 1; 
+        }
+        .qty-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+            margin-top: 5px; 
+        }
+        .qty-btn { 
+            background: #e0e0e0; 
+            border: none; 
+            width: 24px; 
+            height: 24px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        .qty-btn:hover { 
+            background: #ccc; 
+        }
+        .remove-btn { 
+            background: none; 
+            border: none; 
+            color: #e74c3c; 
+            cursor: pointer; 
+            font-size: 0.85rem; 
+            margin-left: 10px; 
+        }
+        .remove-btn:hover { 
+            text-decoration: underline; 
+        }
+
+        .cart-summary { 
+            margin-top: 15px; 
+            background: #f9f9f9; 
+            padding: 12px; 
+            border-radius: 6px; 
+        }
+        .summary-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 8px; 
+            font-size: 0.95rem; 
+        }
+        .summary-row.total { 
+            font-weight: bold; 
+            border-top: 1px solid #ddd; 
+            padding-top: 8px; 
+            margin-top: 8px; 
+            font-size: 1.1rem; 
+        }
+
+        .coupon-section { 
+            margin-top: 15px; 
+            display: flex; 
+            gap: 8px; 
+        }
+        .coupon-input { 
+            flex: 1; 
+            padding: 6px; 
+            border: 1px solid #ccc; 
+            border-radius: 4px; 
+        }
+        .coupon-btn { 
+            background: #2ecc71; 
+            padding: 6px 12px; 
+            width: auto; 
+        }
+        .coupon-btn:hover { 
+            background: #27ae60; 
+        }
+        .coupon-msg { 
+            font-size: 0.85rem; 
+            margin-top: 5px; 
+        }
+        .coupon-msg.success { color: #2ecc71; }
+        .coupon-msg.error { color: #e74c3c; }
+
+        .checkout-btn { 
+            background: #2ecc71; 
+            margin-top: 15px; 
+            font-size: 1rem; 
+            padding: 10px; 
+        }
+        .checkout-btn:hover { 
+            background: #27ae60; 
+        }
+
+        /* Invoice Panel Styles */
+        .invoice-panel { 
+            border: 2px solid #2ecc71; 
+            background: #fff; 
+        }
+        .invoice-header { 
+            border-bottom: 1px dashed #ccc; 
+            padding-bottom: 10px; 
+            margin-bottom: 10px; 
+        }
+        .invoice-meta { 
+            font-size: 0.85rem; 
+            color: #555; 
+            line-height: 1.4; 
+            margin-top: 5px; 
+        }
+        .invoice-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            font-size: 0.9rem; 
+            margin: 15px 0; 
+        }
+        .invoice-table th, .invoice-table td { 
+            text-align: left; 
+            padding: 6px 0; 
+        }
+        .invoice-table th { 
+            border-bottom: 1px solid #ddd; 
+        }
+        .hidden { 
+            display: none !important; 
+        }
+    </style>
 </head>
 <body>
 

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Product Catalog & Cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Everyday Essentials Store</h1>
+    </header>
+
+    <main class="main-container">
+        <section class="catalog-section">
+            <div class="controls">
+                <input type="text" id="search-box" class="search-box" placeholder="Search products by name...">
+                
+                <select id="filter-select" class="filter-select">
+                    <option value="All">All Categories</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Accessories">Accessories</option>
+                </select>
+            </div>
+
+            <div id="products-grid" class="products-grid"></div>
+        </section>
+
+        <aside class="sidebar">
+            <section class="cart-panel" id="cart-panel">
+                <h2 class="cart-title">Shopping Cart <span id="cart-count-badge">(0)</span></h2>
+                <div id="cart-items-container">
+                    <p style="color: #777; text-align: center; padding: 20px 0;">Your cart is empty.</p>
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-row"><span>Total Items:</span><span id="summary-items">0</span></div>
+                    <div class="summary-row"><span>Subtotal:</span><span>₹<span id="summary-subtotal">0.00</span></span></div>
+                    <div class="summary-row" id="discount-row" style="display: none; color: #2ecc71;">
+                        <span>Discount Applied:</span><span>-₹<span id="summary-discount">0.00</span></span>
+                    </div>
+                    <div class="summary-row total"><span>Grand Total:</span><span>₹<span id="summary-total">0.00</span></span></div>
+                </div>
+
+                <div class="coupon-section">
+                    <input type="text" id="coupon-input" class="coupon-input" placeholder="Enter SAVE10 or SAVE20">
+                    <button class="btn coupon-btn" id="coupon-btn">Apply</button>
+                </div>
+                <div id="coupon-msg" class="coupon-msg"></div>
+
+                <button class="btn checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+            </section>
+
+            <section class="invoice-panel hidden" id="invoice-panel">
+                <div class="invoice-header">
+                    <h2 style="color: #27ae60;">✓ Purchase Successful!</h2>
+                    <div class="invoice-meta">
+                        <strong>Customer:</strong> <span id="inv-customer">John Doe</span><br>
+                        <strong>Invoice No:</strong> <span id="inv-number"></span><br>
+                        <strong>Date:</strong> <span id="inv-date"></span>
+                    </div>
+                </div>
+                <h3>Order Summary</h3>
+                <table class="invoice-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Qty</th>
+                            <th style="text-align: right;">Total</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoice-items"></tbody>
+                </table>
+                <div class="cart-summary" style="background: #f0fdf4;">
+                    <div class="summary-row"><span>Tax (GST 18%):</span><span>₹<span id="inv-tax">0.00</span></span></div>
+                    <div class="summary-row"><span>Discount:</span><span>-₹<span id="inv-discount">0.00</span></span></div>
+                    <div class="summary-row total" style="color: #27ae60;"><span>Grand Total:</span><span>₹<span id="inv-grand-total">0.00</span></span></div>
+                </div>
+                <button class="btn" style="margin-top: 15px; background: #7f8c8d;" id="close-invoice-btn">Close Invoice</button>
+            </section>
+        </aside>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
